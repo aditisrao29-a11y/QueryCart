@@ -5,3 +5,7 @@ langchain-groq
 ipykernel
 pgvector
 sentence-transformers
+uvicorn
+streamlit
+fastapi
+requests
