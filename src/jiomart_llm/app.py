@@ -2,7 +2,7 @@ import streamlit as st
 from jiomart_llm.main import search_pipeline
 
 st.title("🛒 QuickCart")
-st.write("Search grocery products using natural language")
+st.write("Search grocery products")
 
 query = st.text_input(
     "What are you looking for?",

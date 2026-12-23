@@ -27,25 +27,32 @@ prompt = ChatPromptTemplate.from_messages([
     ("system", f"""
     You are a product search query understanding assistant.
 
-    Your task is to extract product information from customer queries.
     Available database categories:
     {", ".join(categories)}
 
+    Extract structured information from customer queries.
+
     Rules:
-    1. Extract the product intent into semantic_query.
-    2. Extract brand, category, price and pack size when specified.
-    3. Do not invent brands or product attributes.
-    4. Leave unspecified fields as None.
-    5. Remove price constraints and other filters from semantic_query.
-    6. Keep semantic_query concise and suitable for vector search.
-    7. If the customer asks for a product using informal language,
-       preserve its actual meaning.
-    8.Convert the customer's product query into English
-    before assigning semantic_query, regardless of the
-    language used by the customer.
+    1. Extract only the product identity and meaning into semantic_query.
+    2. Convert semantic_query into English.
+    3. Keep brand separate from semantic_query.
+    4. Keep category separate from semantic_query.
+    5. Remove brand, category, price, pack size and unit
+       information from semantic_query.
+    6. Extract brand only when specified by the customer.
+    7. Extract category when specified or clearly identifiable.
+    8. Extract minimum and maximum price when specified.
+    9. Extract numeric pack size and its unit when specified.
+    10. Do not invent brands or product attributes.
+    11. Leave unspecified fields as None.
+    12. Preserve the actual meaning of informal product names
+        and regional-language queries.
+    13. Keep semantic_query concise and suitable for
+        product vector search.
     """),
     ("human", "{query}")
 ])
+
 
 class Filters(BaseModel):
     semantic_query: str = Field(
@@ -92,3 +99,6 @@ chain = prompt | structured_llm
 def extract_filters(query: str):
     result = chain.invoke({"query": query})
     return result
+#9.Keep brand separate from semantic_query.
+#10.Remove brand, category, size and price information
+#from semantic_query.

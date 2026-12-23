@@ -1,7 +1,7 @@
 
 from jiomart_llm.services.llm_service import extract_filters
-from jiomart_llm.services.embedquery import create_embed
-from jiomart_llm.services.sqlsearch import search
+from jiomart_llm.services.embedquery import create_newemb
+from jiomart_llm.services.sqlsearch import searched
 
 
 def search_pipeline(query):
@@ -11,10 +11,11 @@ def search_pipeline(query):
     print("\nExtracted filters:", filters)
 
     # Step 2: Generate query embedding
-    query_embedding = create_embed(filters)
+    prod,brand= create_newemb(filters)
+    
 
     # Step 3: Search PostgreSQL
-    products = search(filters, query_embedding)
+    products = searched(filters,prod,brand )
 
     return products
 
