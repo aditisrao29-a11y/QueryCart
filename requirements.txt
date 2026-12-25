@@ -9,3 +9,6 @@ uvicorn
 streamlit
 fastapi
 requests
+groq
+faster-whisper
+av<19

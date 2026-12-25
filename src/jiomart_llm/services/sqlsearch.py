@@ -50,15 +50,23 @@ def search(result,query_embedding):
         params.append(result.unit)
 
     sql += """
-    ORDER BY p.embedding <=> %s
+    ORDER BY
+        CASE
+            WHEN p.name ILIKE %s THEN 0
+            ELSE 1
+        END,
+        distance ASC
     LIMIT 15
     """
+
+    params.append(f"%{result.semantic_query}%")
 
     params.append(query_embedding) 
 
     #print rows
     rows = conn.execute(sql, params).fetchall()
     conn.close()
+    
     return(rows)
 
 
